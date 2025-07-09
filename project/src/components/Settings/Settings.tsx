@@ -12,7 +12,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { useStore } from '../../store/useStore';
-// Setting is remove
+// Setting is remove changes
 const Settings = () => {
   const [activeSection, setActiveSection] = useState('general');
   const { theme, setTheme, selectedNetwork, setSelectedNetwork } = useStore();
