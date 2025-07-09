@@ -181,7 +181,7 @@ const Portfolio = () => {
               <div>
                 <h4 className="text-lg font-semibold text-white mb-4">Staked Assets</h4>
                 <div className="space-y-3">
-                  {stakedAssets.map((asset, index) => (
+                  {(stakedAssets || []).map((asset, index) => (
                     <motion.div
                       key={index}
                       initial={{ opacity: 0, y: 20 }}
@@ -213,7 +213,7 @@ const Portfolio = () => {
               <div>
                 <h4 className="text-lg font-semibold text-white mb-4">Lending Positions</h4>
                 <div className="space-y-3">
-                  {lendingPositions.map((position, index) => (
+                  {(lendingPositions || []).map((position, index) => (
                     <motion.div
                       key={index}
                       initial={{ opacity: 0, y: 20 }}
@@ -273,7 +273,7 @@ const Portfolio = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {transactionHistory.slice(0, 10).map((tx, index) => (
+                    {(transactionHistory || []).slice(0, 10).map((tx, index) => (
                       <tr key={index} className="border-b border-gray-800 hover:bg-gray-800/30">
                         <td className="py-3 text-gray-300">
                           {new Date(tx.timestamp).toLocaleDateString()}

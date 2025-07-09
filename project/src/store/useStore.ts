@@ -25,6 +25,11 @@ type StoreState = {
   userInfo: any;
   walletSource: string | null;
   borrowersInfo: any; // <-- Add this line to initial state
+  stakedAssets: any[];
+  lendingPositions: any[];
+  borrowPositions: any[];
+  transactionHistory: any[];
+  allowTransactions: boolean;
 
   // UI setters
   setTheme: (theme: 'light' | 'dark') => void;
@@ -97,6 +102,11 @@ export const useStore = create<StoreState>((set, get) => ({
   userInfo: null,
   walletSource: null,
   borrowersInfo: {}, // <-- Add this line to initial state
+  stakedAssets: [],
+  lendingPositions: [],
+  borrowPositions: [],
+  transactionHistory: [],
+  allowTransactions: false,
 
   setTheme: (theme) => set({ theme }),
   setSidebarCollapsed: (collapsed) => set({ sidebarCollapsed: collapsed }),
@@ -122,7 +132,8 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   lend: async (amount) => {
-    const { walletAddress, program, walletSource } = get();
+    const { walletAddress, program, walletSource, allowTransactions } = get();
+    if (!allowTransactions) return;
     if (!walletAddress || !program) return alert('❌ Wallet or contract not ready');
     console.log("amount" , amount);
     const value = BigInt(Math.floor(amount * 1e12));
@@ -142,7 +153,8 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   depositCollateral: async (amount) => {
-    const { walletAddress, program, walletSource } = get();
+    const { walletAddress, program, walletSource, allowTransactions } = get();
+    if (!allowTransactions) return alert('❌ Transactions are currently disabled.');
     if (!walletAddress || !program) return alert('❌ Wallet or contract not ready');
     const value = BigInt(Math.floor(amount * 1e12));
     const injector = await web3FromSource(walletSource || 'polkadot-js');
@@ -161,7 +173,8 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 //borrow is not working due to contract internal problem
   borrow: async () => {
-    const { walletAddress, program, walletSource } = get();
+    const { walletAddress, program, walletSource, allowTransactions } = get();
+    if (!allowTransactions) return;
     if (!walletAddress || !program) return alert('❌ Wallet or contract not ready');
     const injector = await web3FromSource(walletSource || 'polkadot-js');
     try {
@@ -179,7 +192,8 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   repay: async (amount) => {
-    const { walletAddress, program, walletSource } = get();
+    const { walletAddress, program, walletSource, allowTransactions } = get();
+    if (!allowTransactions) return;
     if (!walletAddress || !program) return alert('❌ Wallet or contract not ready');
     const value = BigInt(Math.floor(amount * 1e12));
     const actorId = u8aToHex(decodeAddress(walletAddress));
@@ -199,7 +213,8 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   withdraw: async (amount) => {
-    const { walletAddress, program, walletSource } = get();
+    const { walletAddress, program, walletSource, allowTransactions } = get();
+    if (!allowTransactions) return;
     if (!walletAddress || !program) return alert('❌ Wallet or contract not ready');
     const value = BigInt(Math.floor(amount * 1e12));
     const injector = await web3FromSource(walletSource || 'polkadot-js');
@@ -218,7 +233,8 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   withdrawCollateral: async (amount) => {
-    const { walletAddress, program, walletSource } = get();
+    const { walletAddress, program, walletSource, allowTransactions } = get();
+    if (!allowTransactions) return alert('❌ Transactions are currently disabled.');
     if (!walletAddress || !program) return alert('❌ Wallet or contract not ready');
     const value = BigInt(Math.floor(amount * 1e12));
     const actorId = u8aToHex(decodeAddress(walletAddress));
@@ -238,7 +254,8 @@ export const useStore = create<StoreState>((set, get) => ({
   },
 
   liquidate: async (target) => {
-    const { walletAddress, program, walletSource } = get();
+    const { walletAddress, program, walletSource, allowTransactions } = get();
+    if (!allowTransactions) return alert('❌ Transactions are currently disabled.');
     if (!walletAddress || !program) return alert('❌ Wallet or contract not ready');
     const actorId = u8aToHex(decodeAddress(target));
     const injector = await web3FromSource(walletSource || 'polkadot-js');
@@ -271,7 +288,8 @@ export const useStore = create<StoreState>((set, get) => ({
   },
   // This is the function adminWithdrawFunds from lib.ts
   adminWithdrawFunds: async (amount) => {
-    const { walletAddress, program, walletSource } = get();
+    const { walletAddress, program, walletSource, allowTransactions } = get();
+    if (!allowTransactions) return alert('❌ Transactions are currently disabled.');
     if (!walletAddress || !program) return alert('❌ Wallet or contract not ready');
     const value = BigInt(Math.floor(amount * 1e12));
     const injector = await web3FromSource(walletSource || 'polkadot-js');
@@ -290,7 +308,8 @@ export const useStore = create<StoreState>((set, get) => ({
   },
   // This is the function adminWithdrawTreasury from lib.ts
   adminWithdrawTreasury: async (amount) => {
-    const { walletAddress, program, walletSource } = get();
+    const { walletAddress, program, walletSource, allowTransactions } = get();
+    if (!allowTransactions) return alert('❌ Transactions are currently disabled.');
     if (!walletAddress || !program) return alert('❌ Wallet or contract not ready');
     const value = BigInt(Math.floor(amount * 1e12));
     const injector = await web3FromSource(walletSource || 'polkadot-js');
@@ -309,7 +328,8 @@ export const useStore = create<StoreState>((set, get) => ({
   },
   // This is the function claimInterest from lib.ts
   claimInterest: async () => {
-    const { walletAddress, program, walletSource } = get();
+    const { walletAddress, program, walletSource, allowTransactions } = get();
+    if (!allowTransactions) return alert('❌ Transactions are currently disabled.');
     if (!walletAddress || !program) return alert('❌ Wallet or contract not ready');
     const injector = await web3FromSource(walletSource || 'polkadot-js');
     try {
