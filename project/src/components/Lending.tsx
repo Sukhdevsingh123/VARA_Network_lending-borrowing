@@ -363,7 +363,7 @@ const Lending = () => {
         {/* --- Supply (TVARA) --- */}
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="card p-6 space-y-4">
           <h3 className="text-xl font-semibold text-white">Supply TVARA</h3>
-          <div className="bg-gray-800/50 p-4 rounded-lg">
+          <div className="bg-gray-900/30 p-4 rounded-lg">
             <div className="flex justify-between items-center text-sm text-gray-400 mb-1">
               <span>Your Supplied Balance</span>
               <span>Interest Earned</span>
@@ -378,7 +378,7 @@ const Lending = () => {
 </span>
             </div>
           </div>
-          <div className="bg-gray-800/50 p-4 rounded-lg">
+          <div className="bg-gray-900/30 p-4 rounded-lg">
             <div className="flex justify-between items-center text-sm text-gray-400 mb-1">
               <span>Supply APY</span>
               <span>Your Collateral</span>
@@ -401,7 +401,7 @@ const Lending = () => {
         {/* --- Borrow (VFT) --- */}
         <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="card p-6 space-y-4">
           <h3 className="text-xl font-semibold text-white">Borrow VFT</h3>
-          <div className="bg-gray-800/50 p-4 rounded-lg">
+          <div className="bg-gray-900/30 p-4 rounded-lg">
             <div className="flex justify-between items-center text-sm text-gray-400 mb-1">
               <span>Your Outstanding Debt</span>
               <span>Borrow APY</span>
@@ -412,7 +412,7 @@ const Lending = () => {
             </div>
           </div>
           {/* Health Factor & Borrow Limit */}
-          <div className="bg-gray-800/50 p-4 rounded-lg space-y-3">
+          <div className="bg-gray-900/30 p-4 rounded-lg space-y-3">
             <div className="flex justify-between items-center">
               <span className="text-gray-300 font-medium">Health Factor</span>
               <span className={`px-2 py-1 text-sm rounded ${getHealthFactorTag(healthFactor).color}`}>
@@ -526,7 +526,7 @@ const Lending = () => {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="0.0"
-                className="w-full bg-gray-800 border border-gray-600 rounded-lg pl-4 pr-24 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full bg-gray-900/30 border border-gray-600 rounded-lg pl-4 pr-24 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
               <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center space-x-2">
                 <button className="text-primary-500 text-sm hover:text-primary-400">MAX</button>
