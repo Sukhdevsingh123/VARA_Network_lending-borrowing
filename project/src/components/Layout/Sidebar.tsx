@@ -6,7 +6,7 @@ import {
   ArrowUpDown, 
   PiggyBank, 
   Briefcase, 
-  Settings,
+  // Settings,
   Shield,
   ChevronLeft,
   ChevronRight,
@@ -28,7 +28,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeSection, setActiveSection }) =>
     { id: 'dex', name: 'DEX', icon: ArrowUpDown },
     { id: 'lending', name: 'Lending & Borrowing', icon: PiggyBank },
     { id: 'portfolio', name: 'Portfolio', icon: Briefcase },
-    { id: 'settings', name: 'Settings', icon: Settings },
+    // { id: 'settings', name: 'Settings', icon: Settings },
   ];
 
   return (

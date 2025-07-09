@@ -8,7 +8,7 @@ import LiquidStaking from './components/LiquidStaking';
 import DEX from './components/DEX';
 import Lending from './components/Lending';
 import Portfolio from './components/Portfolio/Portfolio';
-import Settings from './components/Settings/Settings';
+// import Settings from './components/Settings/Settings';
 import { useStore } from './store/useStore';
 
 function App() {
@@ -23,7 +23,7 @@ function App() {
       dex: DEX,
       lending: Lending,
       portfolio: Portfolio,
-      settings: Settings,
+      // settings: Settings,
     };
 
     const Component = components[activeSection as keyof typeof components] || Dashboard;
@@ -49,7 +49,7 @@ function App() {
     <div className="min-h-screen bg-background">
       <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} />
       
-      <div className={`transition-all duration-300 ${sidebarCollapsed ? 'ml-20' : 'ml-70'}`}>
+      <div className={`transition-all duration-300 ${sidebarCollapsed ? 'ml-20' : 'ml-72'}`}>
         <Header activeSection={activeSection} onExitDApp={() => setShowDApp(false)} />
         
         <main className="p-6">

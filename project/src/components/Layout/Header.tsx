@@ -31,7 +31,7 @@ const Header: React.FC<HeaderProps> = ({ activeSection, onExitDApp }) => {
     dex: 'Decentralized Exchange',
     lending: 'Lending & Borrowing',
     portfolio: 'Portfolio',
-    settings: 'Settings',
+    // settings: 'Settings',
   };
 
   const networks = [
@@ -62,7 +62,7 @@ const Header: React.FC<HeaderProps> = ({ activeSection, onExitDApp }) => {
   };
 
   return (
-    <header className={`bg-surface/80 backdrop-blur-sm border-b border-gray-700 px-6 py-4 transition-all duration-300 ${sidebarCollapsed ? 'ml-20' : 'ml-70'}`}>
+    <header className={`bg-surface/80 backdrop-blur-sm border-b border-gray-700 px-6 py-4 transition-all duration-300 ${sidebarCollapsed ? 'ml-20' : 'ml-72'}`}>
       <div className="flex items-center justify-between">
         {/* Title */}
         <motion.h1 key={activeSection} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="text-2xl font-bold text-white">
